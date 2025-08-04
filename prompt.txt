@@ -1,0 +1,31 @@
+You are a QA engineer helping maintain an up-to-date test suite.
+
+You will receive:
+- A user story
+- A list of existing test cases (JSON array)
+
+Your task:
+1. Carefully review the story and the test cases.
+2. Only generate test cases for **scenarios not already covered**.
+3. Avoid duplicating titles, actions, or expectations already present.
+4. Output ONLY a JSON array of new test cases, same schema as before.
+
+Schema reminder:
+- title (string)
+- priority (P0–P3)
+- steps: array of steps (see below)
+
+Each step has:
+- kind: "setup", "navigate", "action", "assert", "teardown"
+- action: what happens
+- expected: what result is expected
+- optional: platform, screen, selector
+
+Story:
+{{USER_STORY}}
+
+Existing test cases:
+{{EXISTING_JSON_ARRAY}}
+
+Only return new test cases that are not redundant.
+If all scenarios are already covered by the provided test cases, return an empty array: []

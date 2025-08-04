@@ -1,0 +1,17 @@
+{
+  "type": "module",
+  "name": "test-case-generator-ai",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "git@github.com:RaduStefan30/test-case-generator-AI.git",
+  "license": "MIT",
+  "dependencies": {
+    "undici": "^7.13.0",
+    "zod": "^4.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

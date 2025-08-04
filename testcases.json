@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Verify user sees amount due before payment",
+    "priority": "P1",
+    "steps": [
+      {
+        "kind": "navigate",
+        "action": "Open the electricity bill payment page",
+        "expected": "The amount due is displayed"
+      },
+      {
+        "kind": "assert",
+        "action": "Check if the amount due is visible on the screen",
+        "expected": "Amount due is present and non-zero"
+      }
+    ]
+  },
+  {
+    "title": "Verify user can change payment amount to a valid value",
+    "priority": "P2",
+    "steps": [
+      {
+        "kind": "action",
+        "action": "Change the payment amount to 15",
+        "expected": "The new amount is reflected on the screen"
+      },
+      {
+        "kind": "assert",
+        "action": "Verify that the changed amount is displayed correctly",
+        "expected": "Amount is set to 15 and greater than or equal to 10"
+      }
+    ]
+  },
+  {
+    "title": "Verify user sees receipt after successful payment",
+    "priority": "P1",
+    "steps": [
+      {
+        "kind": "action",
+        "action": "Submit the payment with valid card details",
+        "expected": "The payment is processed successfully"
+      },
+      {
+        "kind": "assert",
+        "action": "Check if a receipt is displayed after successful payment",
+        "expected": "A receipt is shown on the screen"
+      }
+    ]
+  },
+  {
+    "title": "Verify user sees retry option when network fails during payment",
+    "priority": "P2",
+    "steps": [
+      {
+        "kind": "action",
+        "action": "Simulate a network failure by disconnecting internet and try to pay the bill",
+        "expected": "The system displays an error message indicating network issue"
+      },
+      {
+        "kind": "assert",
+        "action": "Check if retry option is available after network failure",
+        "expected": "A retry button or link is displayed on the screen"
+      }
+    ]
+  }
+]

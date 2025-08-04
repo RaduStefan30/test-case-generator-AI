@@ -1,0 +1,3 @@
+As a user, I want to pay my electricity bill by card. Acceptance criteria:
+- I must see the amount due
+- The Amount should be updated when adding a bill
