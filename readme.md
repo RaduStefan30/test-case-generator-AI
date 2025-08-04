@@ -1,127 +1,131 @@
-# 🧪 Test Case Generator AI – Local LLM (Ollama + TypeScript)
+# 🧠 Test Case Generator AI
 
-This is a local-first AI-powered tool to generate structured test cases (in JSON) from a user story, using a local Large Language Model (LLM) via [Ollama](https://ollama.com), entirely offline.
-
-### ✅ Status
-- ✔️ Runs locally (tested on Mac M4 Pro with 24GB)
-- ✔️ Uses `qwen2.5:7b-instruct` as the main LLM
-- ✔️ Generates test cases in structured JSON format
-- ✔️ Saves results to file (`output.json`)
-- ✔️ Written in TypeScript with `yarn` and `ts-node`
-- ❌ (Coming soon) Test case review, diff/update, RAG with LanceDB
+A local AI-powered tool to generate and update test cases from user stories using LLMs like Qwen, Deepseek, or others running via [Ollama](https://ollama.com/). Built with TypeScript, Zod, and `undici`.
 
 ---
 
-## 📦 Stack
+## 📦 Features
 
-| Component     | Technology             |
-|---------------|------------------------|
-| LLM runtime   | [Ollama](https://ollama.com) (local) |
-| Scripting     | TypeScript + ts-node   |
-| HTTP client   | node-fetch@2           |
-| Output format | JSON                   |
+- ✅ Generates test cases from a user story and guidelines
+- ✅ Automatically parses and validates JSON using Zod schema
+- ✅ Supports local LLMs (Ollama-compatible)
+- ✅ Filters/updates existing test cases to avoid duplicates
+- ✅ Supports single test case, wrapped arrays, or `testCases` object
+- ✅ Extensible for Jira integration or test review (WIP)
 
 ---
 
-## ⚙️ Setup
+## 🛠️ Tech Stack
 
-> Recommended: Mac with at least 16 GB RAM
+- **TypeScript** (strict mode)
+- **Zod** – schema validation
+- **Undici** – lightweight HTTP client
+- **Ollama** – runs LLMs locally (e.g. `qwen`, `deepseek`)
+- **Yarn** – package manager
 
-### 1. Clone repo / create folder
+---
+
+## 🚀 Setup
+
 ```bash
-mkdir ollama-tester && cd ollama-tester
-yarn init -y
+git clone https://github.com/your-username/test-case-generator-AI.git
+cd test-case-generator-AI
+
+yarn install
 ````
 
-### 2. Install dependencies
+Make sure you have [Ollama installed](https://ollama.com/download) and a model pulled:
 
 ```bash
-yarn add node-fetch@2
-yarn add --dev typescript ts-node @types/node @types/node-fetch@2
-yarn tsc --init
+ollama pull qwen:7b
 ```
 
-### 3. Install and start Ollama
+Start the Ollama server (optional, some models do this automatically):
 
 ```bash
-brew install ollama
-ollama serve &
-ollama pull qwen2.5:7b-instruct
+ollama run qwen:7b
 ```
-
-> Optional: test with `phi3:mini`, `llama3`, or `deepseek` models
 
 ---
 
-## 🧠 What it does
+## 🧪 Usage
 
-* Sends a structured prompt to the LLM (example: story + desired output format)
-* Reconstructs streamed JSON output from Ollama
-* Parses and validates the JSON
-* Saves the result to `output.json`
+### 1. Create input files:
 
----
+* `story.txt` – your user story
+* `prompt.txt` – contains LLM instructions (default version included)
+* `output.json` – optional, list of existing test cases to compare against
 
-## ▶️ Run the script
+### 2. Run the script
 
 ```bash
 yarn ts-node run.ts
 ```
 
-The output will look like:
+### 3. Output
+
+* Parsed and validated test cases will be written to `output.json`
+
+---
+
+## 📁 Project Structure
 
 ```bash
-⚙️  Trimit prompt la Ollama...
-✅ JSON valid salvat în output.json
-```
-
----
-
-## 📝 File structure
-
-```plaintext
 .
-├── run.ts          # Main script
-├── output.json     # AI-generated test cases
-├── prompt.txt      # (optional) Prompt source file
-├── tsconfig.json   # TypeScript config
+├── run.ts              # Main runner script
+├── prompt.txt          # LLM prompt for generation
+├── story.txt           # User story input
+├── output.json         # Resulting valid test cases
+├── schema/
+│   └── testcase.ts     # Zod schema for validation
+├── utils/
+│   └── filter.ts       # Keyword/fuzzy filter (optional)
+├── tsconfig.json
+└── package.json
 ```
 
 ---
 
-## ✍️ Example prompt used
+## 📋 JSON Test Case Schema
 
-```ts
-Return ONLY valid JSON.
+Each test case looks like:
+
+```json
 {
-  "title": "Pay bill",
+  "title": "Verify payment success",
+  "priority": "P1",
   "steps": [
-    { "action": "click pay", "expected": "payment success" }
+    {
+      "kind": "action",
+      "action": "Click Pay",
+      "expected": "Payment is processed"
+    }
   ]
 }
 ```
 
-> Later this will be dynamically built from real user stories and style guides.
+---
+
+## 🔁 Advanced: Test Case Augmentation
+
+If `output.json` contains existing test cases, LLM will:
+
+* Avoid duplicates
+* Suggest only new or uncovered scenarios
+* Return `[]` if everything is already covered
+
+Make sure your `prompt.txt` contains:
+
+```txt
+If all scenarios are already covered by the provided test cases, return an empty array: []
+```
 
 ---
 
-## 📈 Planned Next Steps
+## 🧩 Future Add-ons
 
-* [ ] Zod validation for full `TestCase` schema
-* [ ] JSON patch/diff logic for updating test suites
-* [ ] Review engine with LLM findings (score, suggestions)
-* [ ] Embedding-based RAG search on test case rules/examples
-* [ ] Next.js UI
-* [ ] Send test case to JIRA after user review
-[UI]
-  Generate | Review | Update
-      |        |        |
-      └── Approve → POST /api/jira/push { testCaseId }
-                          |
-                    [server: find testCase]
-                          |
-                     createJiraIssue()
-                          |
-                 { key: "ENG-1234" } ← Jira
-                          |
-                save status + jiraKey in DB
+* Jira integration for auto-creation of test cases
+* Review & scoring of manually written tests
+* CLI input with options for generation/update
+* UI frontend for test case management
+```
